@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
   initCountdown();
   initFareCalculator();
   initCounters();
+  initAdminSettings();
+  initLocalVisitorCounter();
 });
 
 /* ---- إخفاء شاشة التحميل بعد تحميل الصفحة ---- */
@@ -313,4 +315,30 @@ function initCounters() {
   }, { threshold: 0.4 });
 
   nums.forEach(function (n) { io.observe(n); });
+}
+
+/* ---- إعدادات المدير والعداد المحلي ---- */
+function initAdminSettings() {
+  let settings = {};
+  try { settings = JSON.parse(localStorage.getItem("mishwark_settings") || "{}"); } catch (_) {}
+  if (settings.title) document.title = settings.title;
+  const heroTitle = document.querySelector(".hero-content h1");
+  const heroSubtitle = document.querySelector(".hero-content p");
+  if (heroTitle && settings.heroTitle) heroTitle.textContent = settings.heroTitle;
+  if (heroSubtitle && settings.heroSubtitle) heroSubtitle.textContent = settings.heroSubtitle;
+  const countdown = document.getElementById("countdown");
+  if (countdown && settings.launch) countdown.setAttribute("data-launch", settings.launch);
+}
+
+function initLocalVisitorCounter() {
+  const counters = document.querySelectorAll(".visitor-counter");
+  if (!counters.length) return;
+  let data;
+  try { data = JSON.parse(localStorage.getItem("mishwark_visitors") || "null"); } catch (_) { data = null; }
+  if (!data || typeof data.count !== "number") data = { count: 0, generation: 1 };
+  const visitKey = "mishwark_seen_" + data.generation;
+  if (!sessionStorage.getItem(visitKey)) { data.count += 1; localStorage.setItem("mishwark_visitors", JSON.stringify(data)); sessionStorage.setItem(visitKey, "1"); }
+  counters.forEach(function (counter) {
+    counter.innerHTML = '<span class="visitor-counter-label">عدد الزيارات المحلي:</span><strong class="visitor-counter-value">' + data.count.toLocaleString("en-US") + '</strong><small>محفوظ على هذا المتصفح</small>';
+  });
 }
