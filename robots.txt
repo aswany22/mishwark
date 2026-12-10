@@ -1,0 +1,15 @@
+# تعليمات محركات البحث لموقع مشوارك (Mishwark)
+User-agent: *
+Allow: /
+
+# عدم فهرسة مجلدات الأصول (ملفات CSS, JS, صور, أيقونات)
+Disallow: /assets/css/
+Disallow: /assets/js/
+Disallow: /assets/images/
+Disallow: /assets/icons/
+
+# خريطة الموقع
+Sitemap: https://aswany22.github.io/mishwark/sitemap.xml
+
+# تأخير الزحف (اختياري)
+Crawl-delay: 1

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مشوارك - تطبيق للنقل الذكي في مصر، سيارات وملاكي وجامبو وتوك توك، حمّل التطبيق الآن واستمتع بتجربة نقل مريحة وسريعة.">
+  <meta name="keywords" content="مشوارك, نقل, سيارات, توك توك, مصر, تطبيق نقل, مشاوير">
+  <meta name="author" content="Mishwark">
+  <meta name="robots" content="index, follow">
+  <title>مشوارك | تطبيق للنقل الذكي في مصر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231a237e'/%3E%3Ctext x='50' y='60' font-family='Arial' font-size='50' font-weight='bold' fill='%23fbc02d' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <!-- Open Graph / وسائل التواصل الاجتماعي -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="مشوارك">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="مشوارك | تطبيق للنقل الذكي في مصر">
+  <meta property="og:description" content="مشوارك - تطبيق للنقل الذكي في مصر، سيارات وملاكي وجامبو وتوك توك، حمّل التطبيق الآن واستمتع بتجربة نقل مريحة وسريعة.">
+  <meta property="og:url" content="https://aswany22.github.io/mishwark/index.html">
+  <meta property="og:image" content="https://aswany22.github.io/mishwark/assets/images/car.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مشوارك | تطبيق للنقل الذكي في مصر">
+  <meta name="twitter:description" content="مشوارك - تطبيق للنقل الذكي في مصر، سيارات وملاكي وجامبو وتوك توك، حمّل التطبيق الآن واستمتع بتجربة نقل مريحة وسريعة.">
+  <meta name="twitter:image" content="https://aswany22.github.io/mishwark/assets/images/car.jpg">
+  <meta name="theme-color" content="#1a237e">
+  <!-- البيانات المنظمة (JSON-LD) لمحركات البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "مشوارك",
+    "alternateName": "Mishwark",
+    "url": "https://aswany22.github.io/mishwark/",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Android",
+    "inLanguage": "ar",
+    "description": "تطبيق مشوارك للنقل الذكي في جمهورية مصر العربية - سيارات وملاكي وجامبو وتوك توك بسهولة وسرعة.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "مشوارك",
+      "url": "https://aswany22.github.io/mishwark/",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "aswanylove@gmail.com",
+        "contactType": "customer service",
+        "availableLanguage": ["Arabic"]
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EGP"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- شاشة تحميل بسيطة -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- رأسية الموقع -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="شعار مشوارك">
+        <div class="logo-icon">M</div>
+        <span class="logo-text">مشوارك</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">الرئيسية</a></li>
+          <li><a href="services.html">خدمات النقل</a></li>
+          <li><a href="drivers.html">السائقين</a></li>
+          <li><a href="features.html">مميزات مشوارك</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="download.html">تحميل التطبيق</a></li>
+          <li><a href="how-it-works.html">كيف يعمل التطبيق</a></li>
+          <li><a href="update.html">تحديث التطبيق</a></li>
+        </ul>
+      </nav>
+
+      <a href="download.html" class="btn-download-header">تحميل التطبيق</a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+        &#9776;
+      </button>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <span class="hero-badge">متوفر قريباً على أجهزة أندرويد</span>
+      <h1>مشوارك أسهل مع تطبيق مشوارك</h1>
+      <p>احجز مشاويرك بسيارات وملاكي وجامبو وتوك توك في جميع أنحاء جمهورية مصر العربية بسهولة وسرعة، مع تجربة استخدام بسيطة ومصممة خصيصاً لك.</p>
+
+      <div class="hero-actions">
+        <a href="download.html" class="btn-primary">
+          <span>&#128247;</span> تحميل التطبيق
+        </a>
+        <a href="services.html" class="btn-secondary">
+          معرفة المزيد
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="assets/images/car.jpg" alt="سيارة مشوارك" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="vehicle-image-no-img" style="display:none;">صورة السيارة غير متوفرة</div>
+        </div>
+        <h3>سيارات</h3>
+        <p>رحلات مريحة وآمنة داخل المدينة وخارجها.</p>
+      </div>
+      <div class="vehicle-card">
+        <div class="vehicle-image">
+          <img src="assets/images/tuk-tuk.jpg" alt="توك توك مشوارك" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="vehicle-image-no-img" style="display:none;">صورة التوك توك غير متوفرة</div>
+        </div>
+        <h3>توك توك</h3>
+        <p>التنقل السريع داخل الأحياء والشوارع الضيقة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المميزات -->
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title">لماذا تختار مشوارك؟</h2>
+      <p class="section-subtitle">نعمل على جعل تنقلاتك اليومية أسهل وأسرع مع خيارات متنوعة تناسب احتياجاتك.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128187;</div>
+          <h3>سهولة الاستخدام</h3>
+          <p>تطبيق بسيط وسهل يمكن لأي شخص استخدامه دون تعقيد.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128663;</div>
+          <h3>خيارات متعددة</h3>
+          <p>اختر بين سيارات وملاكي وجامبو وتوك توك حسب رغبتك ومسافة مشوارك.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127968;</div>
+          <h3>سهولة الوصول</h3>
+          <p>اطلب مشوارك من أي مكان في جمهورية مصر العربية.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128187;</div>
+          <h3>تجربة بسيطة</h3>
+          <p>واجهة استخدام مصممة بعناية لتوفير تجربة مريحة للمستخدم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الأرقام وآراء العملاء -->
+  <section class="section" style="background: var(--bg-light);">
+    <div class="container">
+      <h2 class="section-title">مشوارك بالأرقام</h2>
+      <p class="section-subtitle">أرقام مستهدفة توضح حجم الشبكة التي نعمل على بنائها في جمهورية مصر العربية.</p>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-count="500">0</div>
+          <div class="stat-label">سائق مسجل</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="27">0</div>
+          <div class="stat-label">محافظة مغطاة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="10000" data-suffix="+">0</div>
+          <div class="stat-label">رحلة يومية</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="95" data-suffix="%">0</div>
+          <div class="stat-label">رضا المستخدمين</div>
+        </div>
+      </div>
+
+      <div class="testimonials-grid" style="margin-top: 45px;">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"تجربة تجريبية ممتازة، طلبت مشوار بالتوك توك ووصلت بسرعة والتطبيق سهل جداً في الاستخدام."</p>
+          <div class="testimonial-author">أحمد محمود</div>
+          <div class="testimonial-city">القاهرة</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"أخيراً خدمة نقل تناسب الأحياء الضيقة، التوك توك وفر عليّ وقت طويل في الشوارع."</p>
+          <div class="testimonial-author">سارة عبد الله</div>
+          <div class="testimonial-city">الإسكندرية</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"السيارات نظيفة والسعر واضح من البداية بدون مفاجآت، أنصح بتجربة مشوارك."</p>
+          <div class="testimonial-author">محمود السيد</div>
+          <div class="testimonial-city">الجيزة</div>
+        </div>
+      </div>
+      <p style="text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 15px;">آراء تجريبية من مستخدمين اختبروا الفكرة قبل الإطلاق الرسمي.</p>
+    </div>
+  </section>
+
+  <!-- قسم حاسبة الأجرة -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <h2 class="section-title">احسب أجرة مشوارك التقريبية</h2>
+      <p class="section-subtitle">اختر وسيلة النقل وحدد المسافة لعرض سعر تقديري فوري.</p>
+
+      <div class="calculator-card">
+        <label for="fare-vehicle">وسيلة النقل</label>
+        <select id="fare-vehicle">
+          <option value="car">🚗 سيارة</option>
+          <option value="private">🚙 سيارة ملاكي</option>
+          <option value="jumbo">🚐 سيارة جامبو</option>
+          <option value="tuktuk">🛺 توك توك</option>
+        </select>
+
+        <label for="fare-distance">المسافة: <strong id="fare-distance-label">5 كم</strong></label>
+        <input type="range" id="fare-distance" min="1" max="50" value="5" step="1">
+
+        <div class="fare-result">
+          <div class="fare-price" id="fare-price">65 ج.م</div>
+          <div class="fare-note">سعر تقديري فقط — يختلف حسب الظروف الفعلية للرحلة ووقتها.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الدعوة للعمل -->
+  <section class="section" style="background: var(--primary-color); color: var(--bg-white); text-align: center;">
+    <div class="container">
+      <h2 style="font-size: 2rem; margin-bottom: 15px;">ابدأ رحلتك الأولى مع مشوارك</h2>
+      <p style="opacity: 0.9;">التطبيق سيصدر قريباً على متجر جوجل بلاي لأجهزة أندرويد.</p>
+
+      <div class="countdown" id="countdown" data-launch="2027-01-01T00:00:00">
+        <div class="countdown-box"><span data-c="d">00</span><small>يوم</small></div>
+        <div class="countdown-box"><span data-c="h">00</span><small>ساعة</small></div>
+        <div class="countdown-box"><span data-c="m">00</span><small>دقيقة</small></div>
+        <div class="countdown-box"><span data-c="s">00</span><small>ثانية</small></div>
+      </div>
+      <p style="opacity: 0.75; font-size: 0.85rem; margin-bottom: 25px;">موعد الإطلاق المتوقع: 1 يناير 2027</p>
+
+      <a href="download.html" class="btn-primary" style="background: var(--secondary-color); color: var(--primary-dark);">
+        اشترك لمعرفة موعد الإطلاق
+      </a>
+    </div>
+  </section>
+
+  <!-- تذييل الموقع -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color: var(--bg-white);">
+          <div class="logo-icon" style="background: var(--secondary-color); color: var(--primary-dark);">M</div>
+          <span class="logo-text">مشوارك</span>
+        </a>
+        <p>تطبيق للنقل الذكي في جمهورية مصر العربية، يوفر مشاوير سيارات وملاكي وجامبو وتوك توك بسهولة وسرعة.</p>
+        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
+          <div style="font-weight: 700; color: var(--secondary-color); margin-bottom: 5px;">تواصل مباشر:</div>
+          <a href="mailto:aswanylove@gmail.com" style="color: rgba(255,255,255,0.8); text-decoration: underline; display: block; margin-bottom: 4px; font-size: 0.9rem;">&#9993; aswanylove@gmail.com</a>
+          <a href="https://wa.me/201147484312" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.8); text-decoration: underline; display: block; font-size: 0.9rem;">&#128241; 01147484312 (واتساب فقط)</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-title">الروابط السريعة</div>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="services.html">خدمات النقل</a></li>
+          <li><a href="drivers.html">السائقين</a></li>
+          <li><a href="features.html">مميزات مشوارك</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="download.html">تحميل التطبيق</a></li>
+          <li><a href="how-it-works.html">كيف يعمل التطبيق</a></li>
+          <li><a href="update.html">تحديث التطبيق</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-title">تابعونا</div>
+        <ul>
+          <li><a href="#" onclick="alert('صفحة فيسبوك قيد الإعداد وسيتم تفعيلها قريباً.'); return false;" aria-label="فيسبوك">فيسبوك</a></li>
+          <li><a href="#" onclick="alert('صفحة تويتر قيد الإعداد وسيتم تفعيلها قريباً.'); return false;" aria-label="تويتر">تويتر</a></li>
+          <li><a href="#" onclick="alert('صفحة إنستغرام قيد الإعداد وسيتم تفعيلها قريباً.'); return false;" aria-label="إنستغرام">إنستغرام</a></li>
+          <li><a href="#" onclick="alert('قناة يوتيوب قيد الإعداد وسيتم تفعيلها قريباً.'); return false;" aria-label="يوتيوب">يوتيوب</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+            <div class="visitor-counter">
+        <span class="visitor-counter-label">عدد الزوار الحقيقي:</span>
+        <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener" title="عدّاد الزوار">
+          <img src="https://www.hitwebcounter.com/counter/counter.php?page=21531426&amp;style=0010&amp;nbdigits=6&amp;type=ip" alt="عدد الزوار الحقيقي" decoding="async">
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 مشوارك - جميع الحقوق محفوظة. هذا الموقع هو موقع تعريفي ولا يوفر خدمة حجز فعلية حتى إطلاق التطبيق.
+        <div class="footer-bottom-links">
+          <a href="privacy.html">سياسة الخصوصية</a>
+          <a href="terms.html">شروط الاستخدام</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="العودة للأعلى">
+    &#8679;
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/updater.js" defer></script>
+</body>
+</html>

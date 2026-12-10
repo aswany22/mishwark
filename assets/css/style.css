@@ -1,0 +1,1471 @@
+/* ============================================================
+   مشوارك (Mishwark) - ملف الأنماط الأساسي
+   اللون الأساسي: أزرق داكن | اللون الثانوي: أصفر ذهبي
+   الاتجاه: RTL | اللغة: العربية
+   ============================================================ */
+
+/* ---- متغيرات الألوان والخطوط ---- */
+:root {
+  --primary-color: #1a237e;        /* أزرق داكن */
+  --primary-dark: #0d1a5c;
+  --primary-light: #3949ab;
+  --secondary-color: #fbc02d;      /* أصفر ذهبي */
+  --secondary-dark: #f9a825;
+  --bg-light: #f5f7fa;
+  --bg-white: #ffffff;
+  --text-dark: #212121;
+  --text-gray: #616161;
+  --text-light: #9e9e9e;
+  --border-color: #e0e0e0;
+  --success-color: #4caf50;
+  --warning-color: #ff9800;
+  --danger-color: #f44336;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --transition: all 0.3s ease;
+  --max-width: 1200px;
+  --header-height: 70px;
+}
+
+/* ---- إعادة تعيين أساسية ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+  lang: ar;
+}
+
+body {
+  font-family: "Cairo", "Segoe UI", "Tahoma", "Arial", sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.7;
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: var(--transition);
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ---- رأسية الموقع ---- */
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--header-height);
+  background: var(--bg-white);
+  box-shadow: var(--shadow-sm);
+  z-index: 1000;
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.logo .logo-text {
+  font-size: 1.4rem;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-color);
+  color: var(--secondary-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: clamp(0.75rem, 0.85vw, 0.8rem);
+  font-weight: 600;
+  color: var(--text-gray);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 8px 9px;
+  border-radius: var(--radius-full);
+  line-height: 1.2;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  background: var(--bg-light);
+  color: var(--primary-color);
+}
+
+.nav-links a.active {
+  background: var(--primary-color);
+  color: var(--bg-white);
+}
+
+.btn-download-header {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.btn-download-header:hover {
+  background: var(--primary-dark);
+  color: var(--bg-white);
+}
+
+/* ---- زر القائمة للهواتف ---- */
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+/* ---- القسم الرئيسي (Hero) ---- */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--header-height) 20px 100px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  opacity: 0.92;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(251, 192, 45, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  color: var(--bg-white);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(251, 192, 45, 0.2);
+  color: var(--secondary-color);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border: 1px solid rgba(251, 192, 45, 0.3);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 30px;
+  opacity: 0.95;
+  color: #e8eaf6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--secondary-color);
+  color: var(--primary-dark);
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--secondary-dark);
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--bg-white);
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1rem;
+  border: 2px solid var(--bg-white);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-white);
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-disabled {
+  background: #9e9e9e;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: not-allowed;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 60px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.vehicle-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 300px;
+  overflow: hidden;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.vehicle-image {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: var(--bg-light);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* رسالة بديلة عند عدم توفر الصورة */
+.vehicle-image-no-img {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+.vehicle-card h3 {
+  padding: 20px 15px 10px;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+}
+
+.vehicle-card p {
+  padding: 0 15px 20px;
+  font-size: 0.95rem;
+  color: var(--text-gray);
+}
+
+.vehicle-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  color: var(--primary-color);
+}
+
+.vehicle-card p {
+  font-size: 0.95rem;
+  color: var(--text-gray);
+}
+
+/* ---- حاوية المحتوى المشتركة ---- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+}
+
+/* ---- قسم المميزات ---- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: var(--bg-white);
+  padding: 30px 25px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  text-align: center;
+}
+
+.feature-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(26, 35, 126, 0.1);
+  color: var(--primary-color);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin: 0 auto 20px;
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--primary-color);
+}
+
+.feature-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* ---- قسم خدمات النقل ---- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+
+.service-image {
+  height: 200px;
+  background: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--secondary-color);
+  color: var(--primary-dark);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.service-content {
+  padding: 25px;
+}
+
+.service-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.service-content p {
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.service-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.service-tag {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-light);
+  color: var(--text-gray);
+  font-weight: 600;
+}
+
+/* ---- قسم كيف يعمل ---- */
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: var(--bg-white);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+.step:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  color: var(--secondary-color);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.step-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  color: var(--primary-color);
+}
+
+.step-content p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* ---- قسم السائقين ---- */
+.drivers-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .drivers-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.driver-info, .driver-requirements {
+  background: var(--bg-white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.driver-info h3, .driver-requirements h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--primary-color);
+}
+
+.driver-info p, .driver-requirements p {
+  color: var(--text-gray);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.requirements-list {
+  margin-bottom: 25px;
+}
+
+.requirements-list li {
+  margin-bottom: 12px;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  padding-right: 25px;
+  position: relative;
+}
+
+.requirements-list li::before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: var(--secondary-color);
+  font-weight: bold;
+}
+
+.draft-badge {
+  display: inline-block;
+  background: var(--bg-light);
+  color: var(--text-gray);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.btn-interest {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  padding: 14px 30px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn-interest:hover {
+  background: var(--primary-dark);
+}
+
+/* ---- قسم الأسئلة الشائعة ---- */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  margin-bottom: 15px;
+  transition: var(--transition);
+}
+
+.faq-item:hover {
+  border-color: var(--primary-color);
+}
+
+.faq-question {
+  padding: 20px 25px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+
+.faq-question:hover {
+  background: var(--bg-light);
+}
+
+.faq-answer {
+  padding: 0 25px;
+  max-height: 0;
+  overflow: hidden;
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  transition: max-height 0.3s ease;
+}
+
+.faq-item.open .faq-answer {
+  padding: 0 25px 20px;
+  max-height: 300px;
+}
+
+.faq-toggle {
+  width: 24px;
+  height: 24px;
+  background: var(--primary-color);
+  color: var(--bg-white);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+/* ---- قسم المميزات (صفحة مميزات مشوارك) ---- */
+.features-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.feature-item {
+  background: var(--bg-white);
+  padding: 30px 25px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.feature-item .feature-icon {
+  flex-shrink: 0;
+}
+
+.feature-item-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.feature-item-content p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* ---- نموذج التواصل ---- */
+.contact-container {
+  max-width: 700px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr 450px;
+  }
+}
+
+.contact-info {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: var(--secondary-color);
+}
+
+.contact-info p {
+  margin-bottom: 20px;
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(251, 192, 45, 0.2);
+  color: var(--secondary-color);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.contact-form {
+  background: var(--bg-white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.contact-form h3 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: var(--primary-color);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+
+.btn-submit {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  padding: 14px 30px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn-submit:hover {
+  background: var(--primary-dark);
+}
+
+.form-note {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* ---- صفحة تحميل التطبيق ---- */
+.download-section {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.download-card {
+  background: var(--bg-white);
+  padding: 50px 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.download-icon {
+  width: 100px;
+  height: 100px;
+  background: var(--bg-light);
+  color: var(--primary-color);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 30px;
+}
+
+.download-card h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+}
+
+.download-card p {
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  font-size: 1.05rem;
+}
+
+.platform-badge {
+  display: inline-block;
+  background: var(--primary-color);
+  color: var(--bg-white);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.btn-download-disabled {
+  background: #9e9e9e;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 16px 40px;
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: not-allowed;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-sm);
+}
+
+.coming-soon {
+  color: var(--warning-color);
+  font-weight: 700;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+.apk-placeholder {
+  background: var(--bg-light);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-color);
+  margin-top: 30px;
+}
+
+.apk-placeholder p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* ---- تذييل الموقع ---- */
+.footer {
+  background: var(--primary-dark);
+  color: var(--bg-white);
+  padding: 60px 0 20px;
+  margin-top: 80px;
+}
+
+.footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand .logo {
+  color: var(--bg-white);
+  margin-bottom: 15px;
+}
+
+.footer-brand p {
+  opacity: 0.7;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--secondary-color);
+}
+
+.footer-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: var(--secondary-color);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* روابط التذييل القانونية (سياسة الخصوصية وشروط الاستخدام) */
+.footer-bottom-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* ---- أزرار العودة للأعلى ---- */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  color: var(--bg-white);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 900;
+  box-shadow: var(--shadow-md);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: var(--secondary-color);
+  color: var(--primary-dark);
+  transform: translateY(-3px);
+}
+
+/* ---- تنسيقات الاستجابة ---- */
+
+/* شاشات ≤1200px: تحويل القائمة إلى قائمة منسدلة (هامبرغر) لضمان بقاء الأزرار متساوية دون تفاف */
+@media (max-width: 1200px) {
+  .nav-links {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    left: 0;
+    background: var(--bg-white);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 18px 16px 22px;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links a {
+    min-height: 46px;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding-top: var(--header-height);
+    padding-bottom: 60px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section {
+    padding: 50px 0;
+  }
+
+  .step {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .step-number {
+    align-self: flex-start;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .back-to-top {
+    left: 15px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-disabled {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .service-card {
+    max-width: 100%;
+  }
+
+  .vehicle-card {
+    max-width: 260px;
+  }
+
+  .contact-form,
+  .contact-info {
+    padding: 25px;
+  }
+
+  .download-card {
+    padding: 40px 25px;
+  }
+}
+
+/* ---- أداة إخفاء التحميل ---- */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-white);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--bg-light);
+  border-top-color: var(--secondary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- أدوات مساعدة ---- */
+.text-center { text-align: center; }
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+
+/* ---- عدّاد الزوار الحقيقي (خدمة خارجية مجانية) ---- */
+.visitor-counter {
+  text-align: center;
+  padding: 14px 10px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 12px;
+}
+
+.visitor-counter-label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-left: 10px;
+}
+
+.visitor-counter img {
+  border: 0;
+  vertical-align: middle;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.visitor-counter a {
+  display: inline-block;
+  transition: var(--transition);
+}
+
+.visitor-counter a:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================================
+   الإضافات الجديدة: واتساب عائم، عد تنازلي، حاسبة أجرة، أرقام وآراء
+   ============================================================ */
+
+/* ---- زر الواتساب العائم ---- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  z-index: 999;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  background: #1ebe5b;
+}
+
+.whatsapp-float svg {
+  width: 32px;
+  height: 32px;
+  fill: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    bottom: 20px;
+    right: 20px;
+  }
+  .whatsapp-float svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ---- العد التنازلي للإطلاق ---- */
+.countdown {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0 10px;
+}
+
+.countdown-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-md);
+  min-width: 84px;
+  padding: 12px 8px;
+}
+
+.countdown-box span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--secondary-color);
+  line-height: 1.2;
+}
+
+.countdown-box small {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.countdown-done {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* ---- حاسبة الأجرة التقريبية ---- */
+.calculator-card {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+}
+
+.calculator-card label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.calculator-card select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.fare-result {
+  margin-top: 25px;
+  text-align: center;
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.fare-price {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+.fare-note {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+/* ---- عداد الأرقام وآراء العملاء ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.stat-item {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 25px 15px;
+}
+
+.stat-number {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+.stat-label {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  margin-top: 5px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 25px;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-stars {
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.testimonial-text {
+  color: var(--text-gray);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.testimonial-author {
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.testimonial-city {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
