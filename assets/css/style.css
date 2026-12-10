@@ -1131,8 +1131,27 @@ input, textarea, select {
 
 @media (max-width: 900px) {
   .hero {
-    padding-top: var(--header-height);
+    flex-direction: column;
+    justify-content: center;
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 40px);
     padding-bottom: 60px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-visual {
+    width: 100%;
+    margin-top: 35px;
+    gap: 25px;
+  }
+
+  .vehicle-card {
+    max-width: 320px;
+    width: 100%;
   }
 
   .hero-actions {
