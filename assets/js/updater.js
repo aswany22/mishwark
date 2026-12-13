@@ -9,7 +9,7 @@ const CURRENT_APP_VERSION = "1.0.0";
 
 // رابط ملف الإصدار على الاستضافة المجانية (Cloudflare Pages أو GitHub Pages)
 // يرجى استبدال هذا بالرابط الحقيقي بعد رفع الموقع
-const VERSION_FILE_URL = "assets/data/version.json";
+const VERSION_FILE_URL = "https://eeqvdaliqpgmceaqocoy.supabase.co/storage/v1/object/public/app-releases/latest.json";
 
 // إشعار التحديث shown once per session
 let updateShown = false;
@@ -20,14 +20,11 @@ async function checkForAppUpdate() {
   if (updateShown) return;
 
   try {
-    const response = await fetch(VERSION_FILE_URL, { cache: "no-cache" });
-    if (!response.ok) {
-      // إذا لم يوجد ملف الإصدار، نخرج بصمت (لا نوقف الموقع)
-      console.warn("ملف الإصدار غير متوفر بعد:", response.status);
-      return;
-    }
-
+    let response = await fetch(VERSION_FILE_URL, { cache: "no-cache" });
+    if (!response.ok) response = await fetch("assets/data/version.json", { cache: "no-cache" });
+    if (!response.ok) return;
     const data = await response.json();
+    renderUpdatePage(data);
 
     // مقارنة الإصدارات
     if (data.version && data.version !== CURRENT_APP_VERSION) {
@@ -37,6 +34,20 @@ async function checkForAppUpdate() {
   } catch (error) {
     // في حالة عدم وجود إنترنت أو خطأ، لا نظهر أي رسالة للمستخدم
     console.error("فشل التحقق من تحديث التطبيق:", error);
+  }
+}
+
+function renderUpdatePage(data) {
+  const version = document.getElementById("app-version");
+  const status = document.getElementById("update-status");
+  const button = document.getElementById("btn-update");
+  if (version) version.textContent = data.version || "غير متوفر";
+  if (status) status.textContent = data.releaseNotes || "يوجد إصدار متاح للتحميل.";
+  if (button && data.downloadUrl) {
+    button.disabled = false;
+    button.className = "btn-download";
+    button.textContent = "📥 تحميل التحديث";
+    button.onclick = function () { window.location.href = data.downloadUrl; };
   }
 }
 

@@ -42,6 +42,17 @@
         <p id="visitor-msg" class="admin-msg" role="status"></p>
       </div>
       <div class="admin-card">
+        <h2>رفع تحديث تطبيق Android</h2>
+        <p class="admin-note">يرفع الملف إلى التخزين الآمن ويحدّث بيانات الإصدار في الموقع. يجب إنشاء bucket باسم <code>app-releases</code> في Supabase أولًا.</p>
+        <div class="admin-grid">
+          <label class="admin-field">رقم الإصدار<input id="release-version" placeholder="1.0.1" inputmode="decimal"></label>
+          <label class="admin-field">ملاحظات الإصدار<textarea id="release-notes" placeholder="ما الجديد في هذا الإصدار؟"></textarea></label>
+          <label class="admin-field">ملف APK<input id="release-apk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+        </div>
+        <div class="admin-actions"><button class="admin-btn" id="upload-release">رفع ونشر التحديث</button></div>
+        <p id="release-msg" class="admin-msg" role="status"></p>
+      </div>
+      <div class="admin-card">
         <h2>التعليقات</h2><p class="admin-note">يمكنك إضافة تعليقات محلية وإظهار حالة الموافقة أو حذفها. لا تُرسل أي بيانات إلى خدمة خارجية.</p>
         <div class="admin-grid"><label class="admin-field">الاسم<input id="comment-name"></label><label class="admin-field">التعليق<textarea id="comment-text"></textarea></label></div>
         <div class="admin-actions"><button class="admin-btn" id="add-comment">إضافة تعليق</button></div>

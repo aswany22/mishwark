@@ -4,6 +4,8 @@
   const SUPABASE_URL = "https://eeqvdaliqpgmceaqocoy.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_H_JT6Wt4FaE4i0XTSStatw_Zss91qKB";
   const ADMIN_EMAIL = "aswanylove@gmail.com";
+  const RELEASE_BUCKET = "app-releases";
+  const RELEASE_BASE_URL = SUPABASE_URL + "/storage/v1/object/public/" + RELEASE_BUCKET + "/";
   const authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const $ = (id) => document.getElementById(id);
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; } };
@@ -25,9 +27,23 @@
   function saveSettings() { write(K.settings, { title: $("setting-title").value.trim() || defaults.title, heroTitle: $("setting-hero-title").value.trim() || defaults.heroTitle, heroSubtitle: $("setting-hero-subtitle").value.trim() || defaults.heroSubtitle, launch: $("setting-launch").value || defaults.launch }); message("settings-msg", "تم حفظ الإعدادات لهذا المتصفح."); }
   function loadVisitors() { const data = read(K.visitors, { count: 0, generation: 1 }); $("visitor-total").textContent = Number(data.count || 0).toLocaleString("en-US"); }
   function resetVisitors() { write(K.visitors, { count: 0, generation: Date.now() }); loadVisitors(); message("visitor-msg", "تم تصفير العداد وإنشاء جيل جديد."); }
+  async function uploadRelease() {
+    const version = $("release-version").value.trim(), notes = $("release-notes").value.trim(), file = $("release-apk").files[0];
+    if (!/^\d+(\.\d+){1,3}$/.test(version)) return message("release-msg", "أدخل رقم إصدار صحيحًا مثل 1.0.1.", true);
+    if (!file || !file.name.toLowerCase().endsWith(".apk")) return message("release-msg", "اختر ملف APK صالحًا.", true);
+    const path = "releases/" + version + "/" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    message("release-msg", "جاري رفع ملف التحديث...");
+    const { error: uploadError } = await authClient.storage.from(RELEASE_BUCKET).upload(path, file, { contentType: "application/vnd.android.package-archive", upsert: true, cacheControl: "3600" });
+    if (uploadError) return message("release-msg", "فشل الرفع: " + uploadError.message, true);
+    const downloadUrl = RELEASE_BASE_URL + path.split("/").map(encodeURIComponent).join("/");
+    const manifest = new Blob([JSON.stringify({ version, downloadUrl, releaseNotes: notes, forceUpdate: false, publishedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+    const { error: manifestError } = await authClient.storage.from(RELEASE_BUCKET).upload("latest.json", manifest, { contentType: "application/json", upsert: true, cacheControl: "60" });
+    if (manifestError) return message("release-msg", "تم رفع APK لكن فشل تحديث بيانات الإصدار: " + manifestError.message, true);
+    message("release-msg", "تم نشر الإصدار " + version + " بنجاح.");
+  }
   function renderComments() { const list = $("comments-list"), comments = read(K.comments, []); list.innerHTML = comments.length ? comments.map((c, i) => `<li class="admin-item"><b>${escapeHtml(c.name)}</b><br>${escapeHtml(c.text)}<br><small>${c.approved ? "معتمد" : "بانتظار الموافقة"} — ${new Date(c.createdAt).toLocaleString("ar-EG")}</small><div class="admin-actions"><button class="admin-btn secondary" data-approve="${i}">${c.approved ? "إلغاء الاعتماد" : "اعتماد"}</button><button class="admin-btn danger" data-delete="${i}">حذف</button></div></li>`).join("") : "<li class=admin-item>لا توجد تعليقات.</li>"; }
   function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c])); }
-  $("login-btn").addEventListener("click", login); $("logout-btn").addEventListener("click", async () => { await authClient.auth.signOut(); location.reload(); }); $("save-settings").addEventListener("click", saveSettings); $("reset-visitors").addEventListener("click", resetVisitors);
+  $("login-btn").addEventListener("click", login); $("logout-btn").addEventListener("click", async () => { await authClient.auth.signOut(); location.reload(); }); $("save-settings").addEventListener("click", saveSettings); $("reset-visitors").addEventListener("click", resetVisitors); $("upload-release").addEventListener("click", uploadRelease);
   $("add-comment").addEventListener("click", () => { const name = $("comment-name").value.trim(), text = $("comment-text").value.trim(); if (!name || !text) return; const comments = read(K.comments, []); comments.unshift({ name, text, approved: false, createdAt: Date.now() }); write(K.comments, comments); $("comment-name").value = ""; $("comment-text").value = ""; renderComments(); });
   $("comments-list").addEventListener("click", (event) => { const approve = event.target.dataset.approve, del = event.target.dataset.delete, comments = read(K.comments, []); if (approve !== undefined) comments[approve].approved = !comments[approve].approved; if (del !== undefined) comments.splice(del, 1); write(K.comments, comments); renderComments(); });
   authClient.auth.getSession().then(({ data }) => { if (data.session && data.session.user.email.toLowerCase() === ADMIN_EMAIL) openDashboard(); });
