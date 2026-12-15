@@ -332,7 +332,8 @@ function initAdminSettings() {
 
 function initLocalVisitorCounter() {
   const counters = document.querySelectorAll(".visitor-counter");
-  if (!counters.length) return;
+  const headerCounter = document.getElementById("header-visitor-counter");
+  if (!counters.length && !headerCounter) return;
   let data;
   try { data = JSON.parse(localStorage.getItem("mishwark_visitors") || "null"); } catch (_) { data = null; }
   if (!data || typeof data.count !== "number") data = { count: 0, generation: 1 };
@@ -341,4 +342,5 @@ function initLocalVisitorCounter() {
   counters.forEach(function (counter) {
     counter.innerHTML = '<span class="visitor-counter-label">عدد الزيارات المحلي:</span><strong class="visitor-counter-value">' + data.count.toLocaleString("en-US") + '</strong><small>محفوظ على هذا المتصفح</small>';
   });
+  if (headerCounter) headerCounter.textContent = "الزيارات: " + data.count.toLocaleString("en-US");
 }

@@ -1291,7 +1291,30 @@ input, textarea, select {
 .btn-admin-header { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: 10px; padding: 10px 14px; border: 1px solid var(--primary-color); border-radius: 10px; color: var(--primary-color); font-weight: 800; font-size: .86rem; white-space: nowrap; transition: .2s ease; }
 .btn-admin-header:hover { background: var(--primary-color); color: var(--bg-white); }
 
-@media (max-width: 900px) { .btn-admin-header { display: none; } }
+.header-visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(26, 35, 126, 0.22);
+  border-radius: 10px;
+  color: var(--primary-color);
+  font-size: .78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mobile-admin-link { display: none; }
+
+@media (max-width: 900px) {
+  .btn-admin-header { display: none; }
+  .header-visitor-counter { margin-inline-start: auto; margin-inline-end: 8px; font-size: .72rem; padding: 7px 8px; }
+  .mobile-admin-link { display: list-item; }
+}
+
+@media (max-width: 600px) {
+  .header-visitor-counter { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+}
 
 /* ============================================================
    الإضافات الجديدة: واتساب عائم، عد تنازلي، حاسبة أجرة، أرقام وآراء
