@@ -99,7 +99,7 @@ input, textarea, select {
 .header .container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   height: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
@@ -136,6 +136,8 @@ input, textarea, select {
   display: flex;
   gap: 4px;
   align-items: center;
+  flex: 1;
+  justify-content: center;
 }
 
 .nav-links a {
@@ -176,6 +178,7 @@ input, textarea, select {
   border-radius: var(--radius-full);
   font-weight: 700;
   font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 .btn-download-header:hover {
@@ -1030,6 +1033,40 @@ input, textarea, select {
   color: var(--secondary-color);
 }
 
+.facebook-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff !important;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.facebook-follow:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  transform: translateY(-2px);
+}
+
+.facebook-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1877f2;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 28px;
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 20px;
@@ -1091,8 +1128,8 @@ input, textarea, select {
 
 /* ---- تنسيقات الاستجابة ---- */
 
-/* شاشات ≤1200px: تحويل القائمة إلى قائمة منسدلة (هامبرغر) لضمان بقاء الأزرار متساوية دون تفاف */
-@media (max-width: 1200px) {
+/* شاشات ≤1300px: تحويل القائمة إلى قائمة منسدلة (هامبرغر) لتخفيف ازدحام الرأس */
+@media (max-width: 1300px) {
   .nav-links {
     position: fixed;
     top: var(--header-height);
@@ -1306,7 +1343,7 @@ input, textarea, select {
 
 .mobile-admin-link { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1300px) {
   .btn-admin-header { display: none; }
   .header-visitor-counter { margin-inline-start: auto; margin-inline-end: 8px; font-size: .72rem; padding: 7px 8px; }
   .mobile-admin-link { display: list-item; }
