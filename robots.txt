@@ -9,7 +9,7 @@ Disallow: /assets/images/
 Disallow: /assets/icons/
 
 # خريطة الموقع
-Sitemap: https://aswany22.github.io/mishwark/sitemap.xml
+Sitemap: https://mishwark-1le.pages.dev/sitemap.xml
 
 # تأخير الزحف (اختياري)
 Crawl-delay: 1

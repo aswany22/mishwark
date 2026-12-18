@@ -176,26 +176,54 @@ function initDownloadButton() {
 /* ---- نموذج التواصل (يُستخدم فقط إذا لم يكن للنموذج معالج خاص به) ---- */
 function initContactForm() {
   const form = document.getElementById("contact-form");
-  if (!form || form.hasAttribute("onsubmit")) return;
+  if (!form) return;
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const btn = form.querySelector('button[type="submit"]');
     const originalText = btn.textContent;
+    const status = document.getElementById("contact-status");
+    const payload = {
+      name: form.querySelector('[name="name"]').value.trim(),
+      email: form.querySelector('[name="email"]').value.trim(),
+      subject: form.querySelector('[name="subject"]').value.trim(),
+      message: form.querySelector('[name="message"]').value.trim()
+    };
 
-    // حالة التحميل الوهمي فقط للعرض
     btn.textContent = "جاري الإرسال...";
     btn.disabled = true;
+    if (status) {
+      status.textContent = "جاري إرسال الرسالة بأمان...";
+      status.className = "form-note";
+    }
 
-    setTimeout(function () {
+    fetch("https://eeqvdaliqpgmceaqocoy.supabase.co/rest/v1/contact_messages", {
+      method: "POST",
+      headers: {
+        apikey: "sb_publishable_H_JT6Wt4FaE4i0XTSStatw_Zss91qKB",
+        Authorization: "Bearer sb_publishable_H_JT6Wt4FaE4i0XTSStatw_Zss91qKB",
+        "Content-Type": "application/json",
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      if (!response.ok) throw new Error("contact submission failed");
       btn.textContent = originalText;
       btn.disabled = false;
-      alert(
-        "شكراً لتواصلك مع مشوارك. نموذج التواصل يُعدّ حالياً وهو غير مرتبط بخدمة إرسال رسائل فعلية. سيتم تفعيله عند ربط خدمة مجانية مناسبة واختبارها."
-      );
       form.reset();
-    }, 1500);
+      if (status) {
+        status.textContent = "تم إرسال رسالتك بنجاح. سنراجعها ونتواصل معك قريبًا.";
+        status.className = "form-note form-success";
+      }
+    }).catch(function () {
+      btn.textContent = originalText;
+      btn.disabled = false;
+      if (status) {
+        status.textContent = "تعذر الإرسال الآن. يرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.";
+        status.className = "form-note form-error";
+      }
+    });
   });
 }
 
@@ -338,9 +366,36 @@ function initLocalVisitorCounter() {
   try { data = JSON.parse(localStorage.getItem("mishwark_visitors") || "null"); } catch (_) { data = null; }
   if (!data || typeof data.count !== "number") data = { count: 0, generation: 1 };
   const visitKey = "mishwark_seen_" + data.generation;
-  if (!sessionStorage.getItem(visitKey)) { data.count += 1; localStorage.setItem("mishwark_visitors", JSON.stringify(data)); sessionStorage.setItem(visitKey, "1"); }
-  counters.forEach(function (counter) {
-    counter.innerHTML = '<span class="visitor-counter-label">عدد الزيارات المحلي:</span><strong class="visitor-counter-value">' + data.count.toLocaleString("en-US") + '</strong><small>محفوظ على هذا المتصفح</small>';
+  function render(count, global) {
+    const label = global ? "عدد الزيارات العام:" : "عدد الزيارات المحلي:";
+    const note = global ? "يظهر لجميع الزوار" : "وضع احتياطي محفوظ على هذا المتصفح";
+    counters.forEach(function (counter) {
+      counter.innerHTML = '<span class="visitor-counter-label">' + label + '</span><strong class="visitor-counter-value">' + Number(count).toLocaleString("en-US") + '</strong><small>' + note + '</small>';
+    });
+    if (headerCounter) headerCounter.textContent = "الزيارات: " + Number(count).toLocaleString("en-US");
+  }
+  render(data.count, false);
+  if (sessionStorage.getItem(visitKey)) return;
+  fetch("https://eeqvdaliqpgmceaqocoy.supabase.co/rest/v1/rpc/increment_site_visit", {
+    method: "POST",
+    headers: {
+      apikey: "sb_publishable_H_JT6Wt4FaE4i0XTSStatw_Zss91qKB",
+      Authorization: "Bearer sb_publishable_H_JT6Wt4FaE4i0XTSStatw_Zss91qKB",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ p_site: "home" })
+  }).then(function (response) {
+    if (!response.ok) throw new Error("counter failed");
+    return response.json();
+  }).then(function (count) {
+    data.count = Number(count);
+    localStorage.setItem("mishwark_visitors", JSON.stringify(data));
+    sessionStorage.setItem(visitKey, "1");
+    render(data.count, true);
+  }).catch(function () {
+    data.count += 1;
+    localStorage.setItem("mishwark_visitors", JSON.stringify(data));
+    sessionStorage.setItem(visitKey, "1");
+    render(data.count, false);
   });
-  if (headerCounter) headerCounter.textContent = "الزيارات: " + data.count.toLocaleString("en-US");
 }

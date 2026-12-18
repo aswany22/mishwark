@@ -99,11 +99,11 @@
         </div>
 
         <div class="contact-form">
-          <h3>أرسل لنا رسالة عبر بريدك الإلكتروني</h3>
+          <h3>تواصل معنا مباشرة</h3>
           <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 20px;">
-            عند الضغط على زر الإرسال، سيفتح بريدك الإلكتروني تلقائياً لإرسال الرسالة إلى فريق مشوارك.
+            أرسل رسالتك من النموذج، وستصل إلى فريق مشوارك لمراجعتها والرد عليك.
           </p>
-          <form id="contact-form" onsubmit="return sendContactEmail(event)">
+          <form id="contact-form">
             <div class="form-group">
               <label for="name">الاسم الكامل</label>
               <input type="text" id="name" name="name" placeholder="أدخل اسمك الكامل" required>
@@ -120,11 +120,9 @@
               <label for="message">الرسالة</label>
               <textarea id="message" name="message" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
             </div>
-            <button type="submit" class="btn-submit">إرسال الرسالة عبر البريد الإلكتروني</button>
+            <button type="submit" class="btn-submit">إرسال الرسالة</button>
           </form>
-          <p class="form-note">
-            الملاحظة: هذا النموذج يفتح بريدك الإلكتروني لإرسال الرسالة مباشرة. لا يتم تخزين أي بيانات على الخادم.
-          </p>
+          <p id="contact-status" class="form-note" role="status" aria-live="polite">يتم حفظ الرسالة بشكل آمن لمراجعتها من فريق مشوارك.</p>
         </div>
       </div>
     </div>
@@ -195,26 +193,5 @@
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/updater.js" defer></script>
-  <script>
-    function sendContactEmail(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const subject = document.getElementById('subject').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      if (!name || !email || !subject || !message) {
-        alert('الرجاء ملء جميع الحقول قبل الإرسال.');
-        return false;
-      }
-
-      const body = `الاسم: ${name}%0Aالبريد الإلكتروني: ${email}%0A%0Aالرسالة:%0A${message}`;
-      const mailtoLink = `mailto:aswanylove@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-      window.open(mailtoLink, '_blank');
-      alert('سيتم فتح بريدك الإلكتروني الآن لإرسال الرسالة إلى فريق مشوارك على: aswanylove@gmail.com');
-      return false;
-    }
-  </script>
 </body>
 </html>

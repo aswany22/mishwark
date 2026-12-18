@@ -58,6 +58,12 @@
         <div class="admin-actions"><button class="admin-btn" id="add-comment">إضافة تعليق</button></div>
         <ul id="comments-list" class="admin-list"></ul>
       </div>
+      <div class="admin-card">
+        <h2>رسائل التواصل</h2><p class="admin-note">الرسائل المرسلة من صفحة تواصل معنا. لا تظهر هذه البيانات إلا بعد تسجيل دخول المدير.</p>
+        <div class="admin-actions"><button class="admin-btn secondary" id="refresh-messages">تحديث الرسائل</button></div>
+        <p id="messages-msg" class="admin-msg" role="status"></p>
+        <ul id="messages-list" class="admin-list"></ul>
+      </div>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

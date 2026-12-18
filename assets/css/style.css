@@ -895,6 +895,9 @@ input, textarea, select {
   background: var(--primary-dark);
 }
 
+.form-success { color: #16803c; }
+.form-error { color: #b42318; }
+
 .form-note {
   margin-top: 15px;
   font-size: 0.85rem;
